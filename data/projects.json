@@ -17,27 +17,79 @@
     "featured": true,
     "year": "2025-2026",
     "status": "In Production",
-    "imageURL": "assets/images/hr/Screenshot_1779309449.png",
+    "imageURL": "assets/images/hr/diwan_06_home.jpg",
+    "videoURL": "assets/images/hr/diwan_features.mp4",
     "images": [
-      "assets/images/hr/Screenshot_1779309449.png",
-      "assets/images/hr/Screenshot_1779309476.png",
-      "assets/images/hr/Screenshot_1779309481.png",
-      "assets/images/hr/Screenshot_1779309491.png",
-      "assets/images/hr/Screenshot_1779309494.png",
-      "assets/images/hr/Screenshot_1779309561.png",
-      "assets/images/hr/Screenshot_1779309749.png",
-      "assets/images/hr/Screenshot_1779309762.png",
-      "assets/images/hr/Screenshot_1779309766.png",
-      "assets/images/hr/Screenshot_1779309769.png",
-      "assets/images/hr/Screenshot_1779309773.png",
-      "assets/images/hr/Screenshot_1779309778.png",
-      "assets/images/hr/Screenshot_1779309781.png",
-      "assets/images/hr/Screenshot_1779309788.png",
-      "assets/images/hr/Screenshot_1779309792.png"
+      {
+        "src": "assets/images/hr/diwan_features.mp4",
+        "type": "video",
+        "poster": "assets/images/hr/diwan_features_poster.jpg",
+        "caption": "Feature walkthrough — home dashboard, my requests and leave records, the new-request wizard, employee search and announcements (recorded on iOS)."
+      },
+      {
+        "src": "assets/images/hr/diwan_01_onboarding_attendance.jpg",
+        "caption": "Onboarding 1/4 — Attendance: employees check in from their phone and follow their working hours day by day."
+      },
+      {
+        "src": "assets/images/hr/diwan_02_onboarding_leaves.jpg",
+        "caption": "Onboarding 2/4 — Leaves: pick a leave type and dates, attach documents and track the request until it is approved."
+      },
+      {
+        "src": "assets/images/hr/diwan_03_onboarding_approvals.jpg",
+        "caption": "Onboarding 3/4 — Approvals: managers review their team's requests and approve or reject them with a note, from anywhere."
+      },
+      {
+        "src": "assets/images/hr/diwan_04_onboarding_organization.jpg",
+        "caption": "Onboarding 4/4 — Organization: departments, employees and reports for the whole university in one app."
+      },
+      {
+        "src": "assets/images/hr/diwan_05_login.jpg",
+        "caption": "Sign-in with National ID and password, fully right-to-left in Arabic with a one-tap switch to English."
+      },
+      {
+        "src": "assets/images/hr/diwan_06_home.jpg",
+        "caption": "Home: a personal greeting, a live clock with today's shift start and end, role badges, and quick actions for permissions, approvals (with a pending-count badge) and announcements."
+      },
+      {
+        "src": "assets/images/hr/diwan_07_home_team.jpg",
+        "caption": "Home — 'Team today': a live overview of the manager's team, split into present, late, absent and not yet checked out."
+      },
+      {
+        "src": "assets/images/hr/diwan_09_my_leave_requests.jpg",
+        "caption": "My requests: every leave request with its status (approved / cancelled), dates, day count and the approval step it has reached, with sort, status and date filters."
+      },
+      {
+        "src": "assets/images/hr/diwan_11_leave_records.jpg",
+        "caption": "Leave records: the employee's recorded leaves by year, with a duration chip and the registration date for each."
+      },
+      {
+        "src": "assets/images/hr/diwan_12_new_request_wizard.jpg",
+        "caption": "New-request wizard, step 1: choose a leave, a secondment or a short permission. Options that don't apply today are disabled, with the reason shown inline."
+      },
+      {
+        "src": "assets/images/hr/diwan_12b_leave_types.jpg",
+        "caption": "Leave types come from the backend: a paid / unpaid filter, then casual, sick, annual, special and child-care leaves, each with its own icon."
+      },
+      {
+        "src": "assets/images/hr/diwan_13_leave_dates_step.jpg",
+        "caption": "Step 2 — Dates: the remaining balance for the chosen leave, a choice between this year's balance and carried-over days, and the earliest allowed start date."
+      },
+      {
+        "src": "assets/images/hr/diwan_14_leave_balance.jpg",
+        "caption": "Leave balance: a progress ring for annual leave (total / used / remaining / carried over) and a card for each leave type."
+      },
+      {
+        "src": "assets/images/hr/diwan_16_employee_search.jpg",
+        "caption": "Employee search: find anyone by name, university ID or phone number."
+      },
+      {
+        "src": "assets/images/hr/diwan_17_new_announcement.jpg",
+        "caption": "Announcements: HR writes a title and body, targets all employees, specific departments or individual people, and sees how many recipients it will reach before sending."
+      }
     ],
     "githubURL": "#",
-    "demoURL": "#",
-    "demoLabel": "Internal App"
+    "demoURL": "https://play.google.com/store/apps/details?id=eg.edu.alexu.hr",
+    "demoLabel": "Google Play"
   },
   {
     "title": "Deepfake Audio Detection System",

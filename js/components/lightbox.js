@@ -21,9 +21,11 @@ class Lightbox {
                 <button class="lightbox-prev" aria-label="Previous image"><i class="fas fa-chevron-left"></i></button>
                 <div class="lightbox-image-container">
                     <img src="" alt="Project Image" class="lightbox-image">
+                    <video class="lightbox-video" controls playsinline preload="metadata"></video>
                     <div class="lightbox-loader"></div>
                 </div>
                 <button class="lightbox-next" aria-label="Next image"><i class="fas fa-chevron-right"></i></button>
+                <p class="lightbox-caption"></p>
                 <div class="lightbox-counter"></div>
             </div>
         `;
@@ -36,6 +38,8 @@ class Lightbox {
     this.nextBtn = this.modal.querySelector(".lightbox-next");
     this.counter = this.modal.querySelector(".lightbox-counter");
     this.loader = this.modal.querySelector(".lightbox-loader");
+    this.video = this.modal.querySelector(".lightbox-video");
+    this.caption = this.modal.querySelector(".lightbox-caption");
   }
 
   bindEvents() {
@@ -92,6 +96,7 @@ class Lightbox {
     this.isActive = false;
     this.modal.classList.remove("active");
     document.body.style.overflow = ""; // Restore scrolling
+    this.stopVideo();
     setTimeout(() => {
       this.image.src = ""; // Clear image to prevent flash on next open
     }, 300);
@@ -108,10 +113,40 @@ class Lightbox {
     this.updateImage();
   }
 
+  // Gallery items are either a plain image path or
+  // { src, caption?, type?: "image" | "video", poster? }.
+  static normalize(item) {
+    return typeof item === "string" ? { src: item } : item;
+  }
+
+  stopVideo() {
+    this.video.pause();
+    this.video.removeAttribute("src");
+    this.video.load();
+  }
+
   updateImage() {
-    this.loader.style.display = "block";
-    this.image.style.opacity = "0";
-    this.image.src = this.images[this.currentIndex];
+    const item = Lightbox.normalize(this.images[this.currentIndex]);
+    const isVideo = item.type === "video";
+
+    this.caption.textContent = item.caption || "";
+    this.caption.style.display = item.caption ? "block" : "none";
+
+    if (isVideo) {
+      this.image.style.display = "none";
+      this.loader.style.display = "none";
+      this.video.style.display = "block";
+      if (item.poster) this.video.poster = item.poster;
+      this.video.src = item.src;
+    } else {
+      this.stopVideo();
+      this.video.style.display = "none";
+      this.image.style.display = "";
+      this.loader.style.display = "block";
+      this.image.style.opacity = "0";
+      this.image.alt = item.caption || "Project Image";
+      this.image.src = item.src;
+    }
     this.counter.textContent = `${this.currentIndex + 1} / ${
       this.images.length
     }`;

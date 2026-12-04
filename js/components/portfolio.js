@@ -155,6 +155,12 @@ class PortfolioManager {
                       </a>`;
     }
 
+    if (project.videoURL) {
+      links += `<button type="button" class="btn btn-secondary project-video-btn">
+                        <i class="fas fa-play"></i> Watch Demo
+                      </button>`;
+    }
+
     if (project.demoURL && project.demoURL !== "#") {
       const isPlayStore = project.demoURL.includes("play.google.com");
       const demoLabel =
@@ -197,6 +203,26 @@ class PortfolioManager {
           window.lightbox.open([project.imageURL]);
         }
       });
+
+      const videoBtn = card.querySelector(".project-video-btn");
+      if (videoBtn) {
+        videoBtn.addEventListener("click", () => {
+          const projectTitle = card.querySelector(".project-title").textContent;
+          const project = this.projects.find((p) => p.title === projectTitle);
+          if (!project) return;
+          const gallery = project.images || [project.imageURL];
+          const videoIndex = gallery.findIndex(
+            (item) => typeof item === "object" && item.type === "video"
+          );
+          if (videoIndex >= 0) {
+            window.lightbox.open(gallery, videoIndex);
+          } else {
+            window.lightbox.open([
+              { src: project.videoURL, type: "video", caption: project.title },
+            ]);
+          }
+        });
+      }
 
       setTimeout(() => {
         card.style.transition =
